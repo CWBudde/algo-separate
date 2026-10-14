@@ -1,0 +1,14 @@
+algo-separate
+Copyright 2026 Christian Budde
+
+This product includes a Go port of Demucs (Hybrid Transformer Demucs v4).
+Demucs
+Copyright (c) Meta Platforms, Inc. and affiliates.
+Licensed under the MIT License.
+https://github.com/facebookresearch/demucs
+
+The pretrained "htdemucs" weights (955717e8-8726e21a.th) are published by
+Meta at https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/ and are not
+part of this repository. They were trained on MUSDB18-HQ and 800 further
+songs; their licence terms are reviewed in PLAN.md item 1.1 before any
+mirror is published.

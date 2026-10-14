@@ -1,0 +1,2 @@
+# Golden fixtures are byte-exact upstream output. Never convert line endings.
+testdata/fixtures/** -text

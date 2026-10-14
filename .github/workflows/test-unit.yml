@@ -1,0 +1,42 @@
+name: Unit Tests
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Go ${{ matrix.go-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-latest is amd64 (AVX2 kernels of algo-tensor); macos-latest is
+        # arm64 (NEON kernels of algo-tensor).
+        os: [ubuntu-latest, macos-latest]
+        go-version: ["1.25.x", "stable"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Test
+        run: go test ./...
+
+      # The purego tag disables algo-tensor's assembly kernels, so this runs
+      # the Go fallback that js/wasm and other targets use.
+      - name: Test (purego)
+        run: go test -tags purego ./...
+
+      # asmdecl checks the assembly frames against their Go declarations for
+      # each architecture, whichever runner this is.
+      - name: Vet (arm64, amd64)
+        run: |
+          GOARCH=arm64 go vet ./...
+          GOARCH=amd64 go vet ./...
